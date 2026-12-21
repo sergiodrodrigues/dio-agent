@@ -4,6 +4,8 @@
 
 O **DIO Agent** é um agente de IA que acompanha você na sua jornada de estudos. Ele conhece as experiências da DIO (Bootcamps, Formações, Cursos, Desafios e muito mais) e ajuda você a estudar, praticar e planejar a sua carreira.
 
+Neste projeto também foi implementado um fluxo de autenticação em Python: as senhas são armazenadas com hash Argon2id, a consulta ao banco SQLite usa parâmetros e o login rejeita credenciais inválidas. Os testes automatizados cobrem o hash, o login válido, senhas incorretas ou legadas em texto puro, entradas inválidas e uma tentativa de injeção SQL.
+
 Você não precisa saber programar nem instalar nada complicado. Em **3 passos**, o seu mentor está pronto para usar.
 
 ---
@@ -52,6 +54,7 @@ Fale naturalmente, com as suas palavras. Nas primeiras vezes, vale usar um dos [
 | Skill | Para que serve | Experimente pedir |
 |-------|----------------|-------------------|
 | [Plano de estudos](skills/study-plan/SKILL.md) | Organiza o que estudar, em que ordem e em quanto tempo | "Quero concluir este Bootcamp em 2 meses, me ajuda?" |
+| [Trilha de estudos em cibersegurança](skills/cybersecurity-roadmap/README.md) | Ajuda a explorar especialidades e montar um caminho de aprendizagem seguro | "Sou iniciante e quero estudar cibersegurança. Por onde começo?" |
 | [Destravar desafio](skills/unblock-challenge/SKILL.md) | Conduz você até a solução de um desafio, sem dar a resposta pronta | "Travei nesse desafio, me ajuda?" |
 | [Explicar conceito](skills/explain-concept/SKILL.md) | Explica conceitos de forma simples, com analogias e exemplos | "Não entendi o que é uma API." |
 | [Pesquisa na web](skills/web-search/SKILL.md) | Responde dúvidas atuais (versões, lançamentos, mercado) com fontes citadas | "Qual a versão estável do Node hoje?" |
@@ -75,6 +78,15 @@ Quero montar um plano de estudos.
 - O que já tenho: [um plano de ação ou de estudos, se tiver]
 - Meu nível hoje: [iniciante, intermediário, avançado]
 - Tempo disponível: [ex: 1 hora por dia, de segunda a sexta]
+```
+
+**🛡️ Trilha de estudos em cibersegurança**
+
+```
+Quero montar uma trilha de estudos em cibersegurança.
+- Meu nível em redes, sistemas operacionais e programação: [iniciante, básico, intermediário]
+- Área que me interessa: [SOC/defesa, segurança de aplicações, nuvem, GRC, pentest autorizado ou ainda não sei]
+- Tempo disponível: [ex: 5 horas por semana]
 ```
 
 **🔓 Destravar desafio**
@@ -105,6 +117,68 @@ Quero escolher meu próximo passo na Carreira AI Builder.
 
 ---
 
+## 🔐 Implementação de autenticação
+
+O módulo `agent/app.py` contém as funções de geração de hash de senha (`hash_senha`) e autenticação (`fazer_login`). O hash usa Argon2id; o login consulta o SQLite com parâmetros e retorna acesso negado quando a senha não corresponde, o usuário não existe ou os dados recebidos são inválidos. Senhas salvas em texto puro não são aceitas.
+
+A dependência necessária está em `requirements.txt`. Para executar os testes automatizados:
+
+```bash
+pip install -r requirements.txt
+python -m unittest discover -s tests -v
+```
+
+Os testes ficam em `tests/test_app.py` e verificam o hash Argon2id e os principais cenários de autenticação.
+
+## 🖼️ Imagens do processo
+
+Coloque as 11 imagens em `docs/images/processo/`, usando os nomes abaixo. Elas aparecerão aqui na ordem numerada. Se preferir, troque os nomes dos arquivos nos links pelas imagens que você já tem.
+
+1. Etapa 01
+
+   ![Etapa 01 do processo](imagens/imagem1.png)
+
+2. Etapa 02
+
+   ![Etapa 02 do processo](imagens/imagem2.png)
+3. Etapa 03
+
+   ![Etapa 03 do processo](imagens/imagem3.png)
+
+4. Etapa 04
+
+   ![Etapa 04 do processo](imagens/imagem4.png)
+
+5. Etapa 05
+
+   ![Etapa 05 do processo](imagens/imagem5.png)
+
+6. Etapa 06
+
+   ![Etapa 06 do processo](imagens/imagem6.png)
+
+7. Etapa 07
+
+   ![Etapa 07 do processo](imagens/imagem7.png)
+
+8. Etapa 08
+
+   ![Etapa 08 do processo](imagens/imagem8.png)
+
+9. Etapa 09
+
+   ![Etapa 09 do processo](imagens/imagem9.png)
+
+10. Etapa 10
+
+    ![Etapa 10 do processo](imagens/novaskill_imagem1.png)
+
+11. Etapa 11
+
+    ![Etapa 11 do processo](imagens/novaskill_imagem2.png)
+
+---
+
 ## 🔄 Mantenha o DIO Agent atualizado
 
 O DIO Agent evolui com o tempo. Se você usou Git, rode `git pull` no terminal, dentro da pasta (ou peça para o próprio agente rodar). Se baixou o .zip, baixe de novo.
@@ -115,16 +189,22 @@ O DIO Agent evolui com o tempo. Se você usou Git, rode `git pull` no terminal, 
 
 ```
 dio-agent/
-├── README.md                Este guia
+├── README.md                Este guia, incluindo o processo e as imagens
 ├── AGENTS.md                Definição do agente (lida pelo harness)
 ├── CLAUDE.md                Atalho para o Claude Code
+├── requirements.txt         Dependência do hash Argon2id
 ├── agent/
+│   ├── app.py               Hash de senha e autenticação SQLite
 │   ├── persona.md           A personalidade e o tom do agente
 │   └── knowledge/           O que o agente sabe sobre a DIO
-├── skills/                  Uma pasta por skill, cada uma com o seu SKILL.md
+├── tests/
+├── images/processo/	     11 imagens numeradas do processo	
+│   └── test_app.py          Testes automatizados da autenticação
+├── skills/                  Skills e guias do agente
 └── docs/
     ├── glossary.md          Glossário de termos
     └── youcom-mcp.md        Como conectar a busca do You.com
+    			     
 ```
 
 ---
