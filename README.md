@@ -132,7 +132,7 @@ Os testes ficam em `tests/test_app.py` e verificam o hash Argon2id e os principa
 
 ## 🖼️ Imagens do processo
 
-Coloque as 11 imagens em `docs/images/processo/`, usando os nomes abaixo. Elas aparecerão aqui na ordem numerada. Se preferir, troque os nomes dos arquivos nos links pelas imagens que você já tem.
+Coloque as 11 imagens em `imagens`, usando os nomes abaixo. Elas aparecerão aqui na ordem numerada. Se preferir, troque os nomes dos arquivos nos links pelas imagens que você já tem.
 
 1. Etapa 01
 
@@ -197,8 +197,8 @@ dio-agent/
 │   ├── app.py               Hash de senha e autenticação SQLite
 │   ├── persona.md           A personalidade e o tom do agente
 │   └── knowledge/           O que o agente sabe sobre a DIO
+├── imagens/         	     11 imagens numeradas do processo	
 ├── tests/
-├── images/processo/	     11 imagens numeradas do processo	
 │   └── test_app.py          Testes automatizados da autenticação
 ├── skills/                  Skills e guias do agente
 └── docs/
